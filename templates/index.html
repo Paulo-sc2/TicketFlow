@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TicketFlow</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>TicketFlow</h1>
+
+        <form action="/criar" method="POST">
+
+            <input type="text" name="titulo" placeholder="Título" required>
+
+            <textarea name="descricao" placeholder="Descrição" required></textarea>
+
+            <select name="prioridade">
+
+                <option>Baixa</option>
+                <option>Média</option>
+                <option>Alta</option>
+
+            </select>
+
+            <button type="submit">Criar Chamado</button>
+
+        </form>
+
+        <div class="lista">
+
+            {% for chamado in chamados %}
+
+                <div class="card">
+
+                    <h2>{{ chamado[1] }}</h2>
+
+                    <p>{{ chamado[2] }}</p>
+
+                    <span>
+                        Prioridade: {{ chamado[3] }}
+                    </span>
+
+                    <br>
+
+                    <strong>Status: {{ chamado[4] }}</strong>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
